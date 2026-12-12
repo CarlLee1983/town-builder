@@ -1,0 +1,21 @@
+Create one square 1024x1024 style sample image for an original 2.5D isometric city-building game.
+
+Show a small diorama slice of a flat modern town on a diamond-shaped isometric tile grid (classic 2:1 dimetric projection, camera looking down at about 30 degrees, grid diamonds twice as wide as tall). Everything sits on a 6 by 6 tile patch floating on a plain soft off-white background.
+
+Contents, each occupying exactly one tile so they read as separate game pieces:
+- grass tiles with a few small trees
+- an asphalt road with a crossroads, lane markings and pavements
+- a small two-storey house with a pitched roof
+- a mid-rise apartment block
+- a corner shop with an awning
+- a glass office tower (the tallest piece, about four tiles high)
+- a brick factory with a chimney
+- a small park with a fountain
+- a fire station with a red garage door
+- a police station with a blue roof light
+- a school with a clock
+- a water tower
+
+Style: clean hand-painted look with crisp edges, slightly chunky toy-like proportions, warm daylight from the upper left, soft short shadows falling to the lower right, flat-ish shading with a gentle gradient per face, limited cohesive palette (fresh greens, warm cream walls, terracotta and slate roofs, a few saturated accents), thin darker outline around each building so pieces separate from the ground. Friendly and readable at small size, like a polished indie city builder.
+
+No text, no letters, no numbers, no UI, no logos, no people close-ups, no perspective vanishing points (strictly parallel isometric lines).

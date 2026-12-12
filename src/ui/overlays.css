@@ -1,0 +1,41 @@
+.tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  max-width: 260px;
+  padding: 6px 10px;
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.tip-title { font-weight: 700; }
+.tip-line { font-size: 12px; opacity: 0.9; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26, 16, 30, 0.78);
+  pointer-events: auto;
+}
+.panel {
+  width: min(460px, 92vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 22px 26px;
+  background: var(--panel);
+  border: 3px solid var(--edge);
+  border-radius: 10px;
+  text-align: center;
+}
+.panel h1 { margin: 0; font-size: 34px; letter-spacing: 6px; color: var(--gold); }
+.subtitle { margin: 4px 0 14px; opacity: 0.8; }
+.start-help { margin-bottom: 14px; text-align: left; }
+.start-help p { margin: 0 0 6px; }
+.start-message { min-height: 1.4em; margin: 0 0 8px; color: var(--alert); }
+.buttons { display: flex; gap: 10px; justify-content: center; }
+.buttons button { padding: 8px 18px; font-size: 16px; }

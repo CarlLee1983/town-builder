@@ -1,0 +1,104 @@
+.under-top {
+  --map-button-width: 52px;
+  --map-panel-inset: max(8px, env(safe-area-inset-right));
+  --map-panel-edge: 10px;
+  position: relative;
+}
+
+/* 通知再多也不會疊上地圖按鈕。 */
+.under-top .notices {
+  max-width: calc(100% - var(--map-button-width) - var(--map-panel-edge));
+  margin-right: calc(var(--map-button-width) + var(--map-panel-edge));
+}
+
+.map-controls {
+  position: fixed;
+  top: 50%;
+  right: var(--map-panel-inset);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 3px;
+  transform: translateY(-50%);
+  border: 2px solid var(--edge);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 2px 6px rgba(26, 16, 30, 0.38);
+  pointer-events: auto;
+}
+.hud .map-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--map-button-width);
+  min-height: 44px;
+  padding: 1px;
+}
+.hud .map-button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #744a6d;
+}
+.map-button:focus-visible { outline: 2px solid #fff3d6; outline-offset: 1px; }
+.map-icon { font-size: 19px; line-height: 1.1; }
+.map-label { font-size: 11px; line-height: 1.2; }
+
+@media (max-height: 440px) {
+  .map-controls {
+    position: absolute;
+    top: 6px;
+    flex-direction: row;
+    transform: none;
+  }
+
+  .under-top .notices {
+    position: relative;
+    top: 60px;
+    max-width: 100%;
+    margin-right: 0;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 440px) and (max-width: 900px) {
+  .advisor {
+    width: min(196px, 36vw);
+  }
+
+  .advisor:has(.advisor-focused:not([hidden])) {
+    width: min(264px, 47vw);
+  }
+
+  .under-top .notices {
+    position: absolute;
+    top: 64px;
+    right: var(--map-panel-inset);
+    width: min(320px, 49vw);
+  }
+}
+
+@media (orientation: portrait) and (max-width: 720px) and (min-height: 681px) {
+  .advisor {
+    width: calc(100% - var(--map-button-width) - var(--map-panel-edge) - max(0px, env(safe-area-inset-right) - 8px));
+  }
+}
+
+@media (orientation: portrait) and (max-width: 720px) and (max-height: 680px) {
+  .map-controls {
+    position: static;
+    flex-direction: row;
+    align-self: flex-end;
+    transform: none;
+  }
+
+  .under-top .notices {
+    position: static;
+    max-width: 100%;
+    margin-right: 0;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 440px) and (max-width: 420px) {
+  .under-top { --map-button-width: 44px; }
+  .map-label { display: none; }
+}

@@ -1,0 +1,174 @@
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: #fff3d6;
+  font: 14px/1.4 system-ui, 'PingFang TC', 'Noto Sans TC', sans-serif;
+  --panel: #2a1b2e; /* 不透明：半透明時地圖上的樹會從下面透出來 */
+  --edge: #3f2631;
+  --gold: #f7c948;
+  --alert: #ff8f7a;
+}
+.hud [hidden] { display: none !important; }
+.hud button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: #5a3a55;
+  border: 2px solid var(--edge);
+  border-radius: 6px;
+  padding: 4px 10px;
+  pointer-events: auto;
+}
+.hud button:hover:not(:disabled) { background: #744a6d; }
+.hud button:disabled { opacity: 0.5; cursor: not-allowed; }
+.hud button.selected { border-color: var(--gold); background: #744a6d; }
+.hud button.primary { background: #c8573f; }
+
+/* 狀態列下方共用同一處詳情區，收合時露出地圖。 */
+.top-stack {
+  position: fixed;
+  inset: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) auto max(10px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.topbar-actions, .speeds { display: flex; gap: 4px; }
+.hud .topbar button, .hud .speeds button {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.hud .status-button, .hud .time-toggle, .hud .menu {
+  background: var(--panel);
+  border: 1px solid #77586c;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px #21152670;
+}
+.hud button[aria-expanded="true"], .hud .speed[aria-pressed="true"] {
+  border-color: var(--gold);
+}
+.status-cash { color: var(--gold); }
+.status-city { font-weight: 600; }
+.status-chevron { color: var(--gold); }
+.hud button:focus-visible, .hud [tabindex="-1"]:focus-visible {
+  outline: 2px solid #fff3d6;
+  outline-offset: 2px;
+}
+.under-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-block-start: 8px;
+}
+.hud-detail, .advisor {
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 20px));
+  max-height: calc(100dvh - 128px);
+  max-height: calc(100dvh - max(10px, env(safe-area-inset-top)) - max(10px, env(safe-area-inset-bottom)) - 106px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid #77586c;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #21152670;
+  pointer-events: auto;
+}
+.hud-detail h2, .advisor h2 { margin: 0 0 6px; color: var(--gold); font-size: 16px; }
+.hud-detail h3 { margin: 6px 0 2px; font-size: 14px; }
+.hud-detail p, .hud-detail ul, .advisor-empty { margin: 0; }
+.hud-detail ul { padding: 0; list-style: none; font-size: 13px; }
+.hud-detail section { border-top: 1px solid #5a3a55; margin-top: 6px; }
+.hud-detail .speeds { margin-top: 8px; }
+.hud-detail .speeds button { flex: 1; padding-inline: 4px; }
+#town-time { margin-left: auto; width: min(240px, calc(100vw - 20px)); }
+@media (min-width: 721px) and (min-height: 441px) {
+  .under-top:has(#town-time:not([hidden])) .notices { order: -1; margin-left: 0; }
+}
+.advisor-list { margin: 0; padding: 0; list-style: none; }
+.advisor-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 0;
+  border-top: 1px solid #5a3a55;
+}
+.advisor-item p { flex-basis: 100%; margin: 0; font-size: 13px; }
+.advisor-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.hud .advisor-actions button { min-height: 44px; padding: 4px 8px; }
+.hud .advisor-pick { background: #c8573f; }
+.hud .advisor-pick:hover:not(:disabled) { background: #de6a50; }
+.hud .advisor-site { color: var(--gold); border-color: #8d6c3b; }
+.advisor-site-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hud .advisor-close-site { min-width: 44px; min-height: 44px; padding: 4px 8px; }
+.advisor-focused p { margin: 0; font-size: 13px; }
+.advisor-site-cost { font-variant-numeric: tabular-nums; }
+.advisor-site-hint { color: var(--gold); }
+.notices {
+  width: min(320px, 70vw);
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.notice {
+  padding: 8px 12px;
+  background: var(--panel);
+  border-left: 5px solid #8c7a99;
+  border-radius: 4px;
+  animation: slide-in 0.25s ease-out;
+}
+.notice.good { border-left-color: #7fc060; }
+.notice.bad { border-left-color: #e0584a; }
+@keyframes slide-in { from { transform: translateX(30px); opacity: 0; } }
+.hud-icon {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.18em;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .under-top { flex-direction: column; }
+  .hud-detail, .advisor { width: min(340px, 100%); }
+  .notices { width: min(320px, 100%); margin-left: 0; }
+  .notice:nth-child(n + 3) { display: none; }
+}
+@media (orientation: portrait) and (max-width: 720px) and (min-height: 681px) {
+  .hud-detail:not(#town-time), .tutorial {
+    max-width: calc(100% - var(--map-button-width) - var(--map-panel-edge));
+  }
+}
+@media (orientation: portrait) and (max-width: 720px) and (max-height: 680px) {
+  .hud-detail, .advisor { max-height: 40dvh; }
+}
+@media (orientation: landscape) and (max-height: 440px) and (max-width: 900px) {
+  .hud-detail:not(#town-time) { width: min(255px, 45vw); }
+}
+@media (orientation: landscape) and (max-height: 440px) {
+  #town-time { position: absolute; top: 66px; right: 0; max-height: calc(100dvh - 190px); }
+  .under-top:has(#town-time:not([hidden])) .notices {
+    top: 66px;
+    right: max(260px, 43%);
+    width: min(320px, max(0px, calc(100% - 260px)));
+  }
+}
+@media (max-width: 365px) {
+  .hud .status-button { gap: 4px; padding-inline: 5px; }
+  .status-chevron { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notice { animation: none; }
+}

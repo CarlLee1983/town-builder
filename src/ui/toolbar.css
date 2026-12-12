@@ -1,0 +1,113 @@
+.build-dock {
+  position: fixed;
+  inset: auto max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 6px;
+}
+.dock-actions, .toolbar {
+  background: var(--panel);
+  border: 1px solid #77586c;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #21152670;
+  padding: 3px;
+  pointer-events: auto;
+}
+.dock-actions { display: flex; gap: 4px; }
+.hud .dock-actions button { font-weight: 650; min-width: 72px; min-height: 44px; }
+.hud .build-toggle {
+  color: var(--panel);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.hud .build-toggle:hover { background: #ffdb6e; }
+.toolbar {
+  box-sizing: border-box;
+  width: min(960px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 35% 78px;
+  gap: 8px;
+}
+.tab-row { display: contents; }
+.tabs, .tool-row { display: flex; gap: 4px; min-width: 0; }
+.tool-row { overflow-x: auto; }
+.hud .tool, .hud .tab {
+  position: relative;
+  flex: 1 0 0;
+  min-height: 46px;
+  padding: 2px;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.hud .tool {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  gap: 1px 7px;
+  min-width: 84px;
+}
+.tool-key { position: absolute; top: 2px; left: 4px; font-size: 10px; opacity: 0.65; }
+.tool-icon { grid-row: span 2; font-size: 21px; }
+.tool-name { font-size: 13px; }
+.tool-cost { font-size: 11px; color: var(--gold); }
+.hud .tool:disabled, .hud .tool-edit { min-width: 0; }
+.hud .tool:disabled { grid-template-rows: auto auto; column-gap: 4px; }
+.tool:disabled .tool-icon { grid-row: 1; font-size: 15px; }
+.tool:disabled .tool-cost { grid-column: 1 / -1; }
+.hud .tab {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: transparent;
+  border-color: transparent;
+}
+.hud .tab.active { border-color: var(--gold); background: #744a6d; }
+.hud .tool:focus-visible, .hud .tab:focus-visible { outline-offset: -3px; }
+.tab-icon { font-size: 16px; }
+.tab-name { font-size: 12px; }
+.tab-new {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  padding: 1px 3px;
+  background: #c8573f;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 909px) {
+  .tool-key { display: none; }
+  .hud .tool { column-gap: 4px; }
+  .tool-icon { font-size: 17px; }
+  .tool-name { font-size: 12px; }
+}
+
+@media (max-width: 720px), (max-width: 900px) and (max-height: 440px) {
+  .toolbar {
+    width: min(490px, 100%);
+    grid-template-columns: minmax(0, 1fr) 60px;
+    gap: 3px;
+    padding: 3px;
+  }
+  .tool-row { grid-column: 1 / -1; gap: 3px; }
+  .tabs { gap: 2px; overflow-x: auto; }
+  .tab-new { top: 0; right: 0; }
+  .hud .tab { min-width: 44px; min-height: 44px; gap: 0; }
+  .hud .tool { min-width: 70px; min-height: 44px; column-gap: 2px; }
+  .hud .tool-edit { min-width: 0; }
+  .tab-name, .tool-name { font-size: 11px; }
+  .tab-icon, .tool-icon { font-size: 15px; }
+  .tool-cost { font-size: 10px; }
+}
+
+@media (orientation: landscape) and (max-height: 440px) and (max-width: 900px) {
+  .hud:has(.tutorial:not([hidden])) .toolbar {
+    width: min(490px, calc(100% - min(196px, 36vw) - 12px));
+    align-self: flex-end;
+  }
+}
